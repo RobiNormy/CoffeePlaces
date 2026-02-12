@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>☕ Admin Control Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+    <header>
+        <h1>☕ Welcome Back, Admin 😏</h1>
+        <p>What’s the move today — brew or destroy?</p>
+        <a href="{{ url_for('add_cafe') }}" class="button add-btn">+ Add New Café</a>
+    </header>
+
+    <main class="cafe-container">
+        {% for cafe in cafes %}
+        <div class="cafe-card">
+            <img src="{{ cafe.img_url }}" alt="{{ cafe.name }}">
+            <div class="cafe-info">
+                <h2>{{ cafe.name }}</h2>
+                <p><strong>📍 Location:</strong> {{ cafe.location }}</p>
+                <p><strong>💰 Price:</strong> {{ cafe.coffee_price }}</p>
+                <form action="{{ url_for('delete_cafe', cafe_id=cafe.id) }}" method="POST">
+                    <button type="submit" class="delete-btn">💀 Delete Café</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </main>
+</body>
+</html>

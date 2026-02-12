@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafes</title>
+    <link rel="stylesheet" href="/static/index.css">
+</head>
+<body>
+    <header>
+        <h1>☕ Coffee Places Around You</h1>
+    </header>
+    
+    <main class="cafe-container">
+        {% for cafe in cafes %}
+        <div class="cafe-card">
+            <img src="{{ cafe.img_url }}" alt="{{ cafe.name }}">
+            <div class="cafe-info">
+                <h2>{{ cafe.name }}</h2>
+                <p><strong>Location:</strong> {{ cafe.location }} <a href="{{ cafe.map_url }}">The map</a></p>
+                <p><strong>Seats:</strong> {{ cafe.seats }}</p>
+                <p><strong>Price:</strong> {{ cafe.coffee_price }}</p>
+                <p>
+                    {% if cafe.has_wifi %} WiFi ✅ {% else %} ❌ {% endif %}
+                    {% if cafe.has_toilet %} Toilet ✅ {% else %} ❌ {% endif %}
+                    {% if cafe.has_sockets %} Sockets ✅ {% else %} ❌ {% endif %}
+                    {% if cafe.can_take_calls %} Calls ✅ {% else %} ❌ {% endif %}
+                </p>
+                
+            </div>
+        </div>
+        {% endfor %}
+    </main>
+</body>
+</html>
